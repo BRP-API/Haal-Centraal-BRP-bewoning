@@ -1,0 +1,25 @@
+openapi: 3.1.2
+info:
+  title: 504 Gateway Timeout Response type definitie
+  description: |
+    Definitie voor Gateway Timeout Response, voor het leveren van de 'achterliggende service antwoordt niet op tijd' foutmelding 
+  version: 1.0.0
+  contact: {}
+components:
+  responses:
+    '504':
+      description: Gateway Timeout
+      headers:
+        API-Version:
+          $ref: '../headers/api-version-v1.yaml#/components/headers/ApiVersion'
+      content:
+        application/problem+json:
+          schema:
+            $ref: 'fout-bericht-v1.yaml#/components/schemas/Foutbericht'
+          example:
+            type: https://www.rfc-editor.org/rfc/rfc9110.html#name-504-gateway-timeout
+            title: Achterliggende service antwoordt niet op tijd.
+            status: 504
+            detail: The server, while acting as a gateway or proxy, did not receive a timely response from an upstream server.
+            instance: https://datapunt.voorbeeldgemeente.nl/api/v1/resourcenaam?parameter=waarde
+            code: gatewayTimeout

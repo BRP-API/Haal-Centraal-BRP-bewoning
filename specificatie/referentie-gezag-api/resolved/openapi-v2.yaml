@@ -118,11 +118,11 @@ components:
         detail:
           description: Details over de fout
           type: string
-          pattern: ^[a-zA-Z0-9À-ž \.\-\(\),]{1,200}$
+          pattern: ^[a-zA-Z0-9À-ž \.\-\(\),:]{1,200}$
         instance:
-          description: Uri van de aanroep die de fout heeft veroorzaakt
+          description: Uri van de aanroep die de fout heeft veroorzaakt. Mag ook alleen het pad zijn, bijv. /afnemers.
           type: string
-          format: uri
+          format: uri-reference
         code:
           description: Systeemcode die het type fout aangeeft
           type: string
@@ -344,7 +344,7 @@ components:
         name:
           description: Naam van de parameter
           type: string
-          pattern: ^[a-zA-Z0-9\._]{1,30}$
+          pattern: ^[a-zA-Z0-9\._]{1,50}$
           example: huisnummer
         code:
           description: Systeemcode die het type fout aangeeft
@@ -354,7 +354,7 @@ components:
         reason:
           description: Beschrijving van de fout op de parameterwaarde
           type: string
-          pattern: ^[a-zA-Z0-9\., ]{1,80}$
+          pattern: ^[a-zA-Z0-9À-ž \.,:\-_^$\\{}\[\]()|*+?]{1,120}$
           example: Waarde is geen geldig getal.
     BadRequestFoutbericht:
       allOf:
@@ -367,15 +367,25 @@ components:
               type: array
               items:
                 $ref: '#/components/schemas/InvalidParam'
+  headers:
+    ApiVersion:
+      description: Geeft de versie aan van de API die het request beantwoordt conform semantic versioning (major.minor.patch).
+      style: simple
+      schema:
+        type: string
+        example: 1.0.1
   responses:
     '400':
       description: Bad Request
+      headers:
+        API-Version:
+          $ref: '#/components/headers/ApiVersion'
       content:
         application/problem+json:
           schema:
             $ref: '#/components/schemas/BadRequestFoutbericht'
           example:
-            type: https://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.4.1
+            type: https://www.rfc-editor.org/rfc/rfc9110.html#name-400-bad-request
             title: Ten minste één parameter moet worden opgegeven.
             status: 400
             detail: The request could not be understood by the server due to malformed syntax. The client SHOULD NOT repeat the request without modification.
@@ -388,12 +398,15 @@ components:
                 reason: Waarde is geen geldig getal.
     '500':
       description: Internal Server Error
+      headers:
+        API-Version:
+          $ref: '#/components/headers/ApiVersion'
       content:
         application/problem+json:
           schema:
             $ref: '#/components/schemas/Foutbericht'
           example:
-            type: https://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.5.1
+            type: https://www.rfc-editor.org/rfc/rfc9110.html#name-500-internal-server-error
             title: Interne server fout.
             status: 500
             detail: The server encountered an unexpected condition which prevented it from fulfilling the request.
@@ -401,12 +414,15 @@ components:
             code: serverError
     '503':
       description: Service Unavailable
+      headers:
+        API-Version:
+          $ref: '#/components/headers/ApiVersion'
       content:
         application/problem+json:
           schema:
             $ref: '#/components/schemas/Foutbericht'
           example:
-            type: https://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.5.4
+            type: https://www.rfc-editor.org/rfc/rfc9110.html#name-503-service-unavailable
             title: Bronservice BRP is tijdelijk niet beschikbaar.
             status: 503
             detail: The service is currently unable to handle the request due to a temporary overloading or maintenance of the server.
