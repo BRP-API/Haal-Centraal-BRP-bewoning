@@ -1,4 +1,4 @@
-openapi: 3.1.0
+openapi: 3.1.2
 info:
   title: invalid params type definitie
   description: |
@@ -18,7 +18,8 @@ components:
         name:
           description: Naam van de parameter
           type: string
-          pattern: ^[a-zA-Z0-9\._]{1,30}$
+          # 50 tekens: namen als adresseerbaarObjectIdentificatie (32) passen er ruim in.
+          pattern: ^[a-zA-Z0-9\._]{1,50}$
           example: huisnummer
         code:
           description: Systeemcode die het type fout aangeeft
@@ -28,5 +29,6 @@ components:
         reason:
           description: Beschrijving van de fout op de parameterwaarde
           type: string
-          pattern: ^[a-zA-Z0-9\., ]{1,80}$
+          # Ook de tekens van een regex, voor meldingen als 'Waarde voldoet niet aan patroon ^\d{4}$.'
+          pattern: ^[a-zA-Z0-9À-ž \.,:\-_^$\\{}\[\]()|*+?]{1,120}$
           example: Waarde is geen geldig getal.

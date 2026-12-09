@@ -1,0 +1,25 @@
+openapi: 3.1.2
+info:
+  title: 502 Bad Gateway Response type definitie
+  description: |
+    Definitie voor Bad Gateway Response, voor het leveren van de 'ongeldig antwoord van een achterliggende service' foutmelding 
+  version: 1.0.0
+  contact: {}
+components:
+  responses:
+    '502':
+      description: Bad Gateway
+      headers:
+        API-Version:
+          $ref: '../headers/api-version-v1.yaml#/components/headers/ApiVersion'
+      content:
+        application/problem+json:
+          schema:
+            $ref: 'fout-bericht-v1.yaml#/components/schemas/Foutbericht'
+          example:
+            type: https://www.rfc-editor.org/rfc/rfc9110.html#name-502-bad-gateway
+            title: Ongeldig antwoord van een achterliggende service.
+            status: 502
+            detail: The server, while acting as a gateway or proxy, received an invalid response from an inbound server.
+            instance: https://datapunt.voorbeeldgemeente.nl/api/v1/resourcenaam?parameter=waarde
+            code: badGateway
